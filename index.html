@@ -204,3 +204,19 @@ window.asAutoTranslateImported=cars=>{if(toggle.checked)run(cars);};
 <style>.hero,#navCatalog,#navCompare,#mode,#share,#brandFilter,#modelFilter,#yearFilter,[id^="asFacet_"]{display:none!important}.as22-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #dce3eb}.as22-filter-group{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center}.as22-filter-group+.as22-filter-group{border-left:1px solid #cbd5e1;padding-left:12px}.as22-filter-group label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.as22-filter-group input{min-width:0;width:16px;height:16px}#as22Settings{width:min(850px,94vw);max-height:85vh;overflow:auto;border:1px solid #ccd7e4;border-radius:12px;padding:20px}#as22Settings::backdrop{background:#101d3280}</style><script>
 (()=>{if(client)return;const nav=document.querySelector('nav'),d=el('dialog');d.id='as22Settings';document.body.append(d);const heading=el('h2','Настройки AutoSpec China'),close=el('button','Закрыть'),menu=el('div');menu.className='row';close.onclick=()=>d.close();d.append(heading,menu);const buttons=[...nav.querySelectorAll('button')].filter(b=>!['navCatalog','navCompare','mode'].includes(b.id));buttons.push($('cloudOpen'));for(const b of buttons){const proxy=el('button',b.textContent.trim());proxy.onclick=()=>{d.close();b.click()};menu.append(proxy);b.style.setProperty('display','none','important');}const translate=[...$('remoteSearch').querySelectorAll('button')].find(b=>b.textContent==='Перевести весь каталог')?.parentElement?.parentElement;if(translate){d.append(el('h3','Автоматический перевод'),translate);}const l=el('label'),ch=el('input');ch.type='checkbox';ch.checked=localStorage.getItem('asc22-alias')!=='off';ch.onchange=()=>{localStorage.setItem('asc22-alias',ch.checked?'on':'off');render()};l.append(ch,document.createTextNode(' Показывать альтернативные названия'));d.append(l,el('hr'),close);const b=el('button','⚙ Настройки');nav.append(b);b.onclick=()=>d.showModal();})();
 </script>
+<style id="as123-design">
+#models .modelrow{border:2px solid #263449;border-radius:8px;margin:8px 0;background:#fff;box-shadow:none}
+#models .modelhead{background:#263449;color:#fff;min-height:54px}
+#models .modelhead:hover{background:#354760}
+#models .modelhead>strong{color:#fff}
+#models .modelhead>span:last-child{color:#e2e8f0}
+#models .modelhead:focus-visible{outline:3px solid #60a5fa;outline-offset:-3px}
+#models .as-model-left>span{background:#fff;border-radius:4px;color:#475569}
+#models .as1221-jump{background:#e8f0fc;color:#17365d;border:1px solid #a9c2e6}
+#models .as1221-jump:hover{background:#c9defa}
+#models .modeltrims{background:#fff}
+#models .as22-filters{gap:10px;padding:10px 0;border-bottom:2px solid #94a3b8}
+#models .as22-filter-group,#models .as22-filter-group+.as22-filter-group{border:2px solid #64748b;border-radius:6px;background:#e8edf4;padding:6px 10px;gap:10px;color:#17253b;box-sizing:border-box;max-width:100%}
+#models .as22-filter-group label{color:#17253b;font-weight:600}
+#models .as22-filter-group input,#models .as-model-left input{accent-color:#2563eb}
+</style>
